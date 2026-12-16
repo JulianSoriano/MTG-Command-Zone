@@ -63,10 +63,13 @@ Paste a commander and a decklist to get:
 - A generated markdown deck primer
 
 ### cEDH Guide
-A guide to competitive Commander, split into sub-tabs: a primer, a metagame tier list (top commanders with entries and points-per-game from cedhstats.org, a dated snapshot), deck archetypes, common combos, staple cards with art, banlist and bracket context, and a glossary with sources. Card art and Commander legality are fetched live from Scryfall, so a banned card is flagged automatically; Low Sodium bans are marked on the staples.
+A guide to competitive Commander, split into sub-tabs: a primer, a metagame tier list (top commanders with entries and points-per-game from cedhstats.org, a dated snapshot), deck archetypes, common combos, staple cards with art, and a glossary with sources. Card art and Commander legality are fetched live from Scryfall, so a banned card is flagged automatically; Low Sodium bans are marked on the staples.
 
 ### Random Commander
 Rolls a random card that is legal as a commander right now (via Scryfall's random endpoint). Filter by color identity (exact, within, or at least), maximum price, partner commanders, and legendary creatures only. Each result shows the card, type, mana cost, colors and price, optional Oracle text, and an EDHREC link, with one-click hand-off to the Deck Analyzer and a history of recent rolls. Inspired by randomcommander.com.
+
+### Banlist & Brackets
+Its own tab, updated for Wizards' December 14, 2026 Commander update. **Brackets** shows the five brackets (Exhibition, Battlecruiser, Clash, High-Power, Unlimited) in a comparison table with what changed. **Game Changers** lists all 59 cards by Wizards' five categories, tags the ten added on December 14, shows the four removed, has a name filter, and marks cards that Low Sodium bans (LS). **Banlist** covers the December 14 unbans (Griselbrand, Sylvan Primordial), cards discussed but unchanged, and the next update dates, with links to the two official articles. The lists are typed in from those articles, so update them after the next Commander announcement (next: March 8, 2027).
 
 ### Card Creator (a sub-tab of Print & Card Creator)
 Design your own card: name, mana cost (with symbols, including hybrid, {X}, {T} and {Q}), type line, rarity, frame color (automatic from the cost and type, or chosen), rules text (reminder text in parentheses is italicized), flavor text, power/toughness or loyalty, artist credit, and a footer note. Upload a JPG or PNG for the art (or drag it onto the preview), then zoom and reposition it. Type an existing card's name (with suggestions) to use it as a template, optionally with its art. Finished cards can be downloaded as a 744×1039 PNG (about 2.5×3.5 inches at 300 dpi), saved in the browser, or added to the Print Proxy sheet in any number of copies; they stay on the sheet when you rebuild it and each has a Remove button. The card frame is an original design, not Wizards of the Coast's.

@@ -707,6 +707,16 @@
   }
   .ce-pill:hover { border-color: var(--accent); }
   .ce-pill.banned { background: var(--bad-bg); color: var(--bad); text-decoration: line-through; }
+  .bb-wrap { overflow-x: auto; margin: 10px 0 14px; }
+  .bb-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 640px; }
+  .bb-table th, .bb-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .bb-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); font-weight: 600; }
+  .bb-table td:first-child { white-space: nowrap; }
+  .bb-table .was { display: block; font-size: 0.76rem; color: var(--text-dim); font-weight: 400; }
+  .bb-new { font-size: 0.68rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent, #fff); margin-left: 4px; vertical-align: middle; }
+  .bb-search { max-width: 320px; margin: 4px 0 8px; }
+  .bb-cat h4 { margin: 14px 0 6px; font-size: 0.98rem; }
+  .bb-ls { font-size: 0.7rem; opacity: 0.8; margin-left: 4px; }
   .ce-combo p { margin: 0 0 4px; font-size: 0.88rem; }
   .ce-combo .need { color: var(--text-dim); }
   .sc-hero { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 6px 0 14px; }
@@ -1056,7 +1066,7 @@
       -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
     .ce-tabs button { flex: 0 0 auto; white-space: nowrap; }
   }
-  @media (min-width: 721px) { .page-nav { margin: 0 0 18px; padding: 8px 0; justify-content: space-between; } .page-nav button { flex: 1 1 auto; } }
+  @media (min-width: 721px) { .page-nav { margin: 0 0 18px; padding: 8px 0; display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; } .page-nav button { flex: none; } }
   @media (pointer: coarse) { .page-nav button, .ce-tabs button { min-height: 44px; } }
   input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--accent); }
   ::placeholder { color: var(--text-dim); opacity: 0.75; }
@@ -1083,6 +1093,7 @@
     <button type="button" id="navGame">Game Tools</button>
     <button type="button" id="navMana">Mana Guide</button>
     <button type="button" id="navCedh">cEDH Guide</button>
+    <button type="button" id="navBrackets">Banlist &amp; Brackets</button>
     <button type="button" id="navRandom">Random Commander</button>
     <button type="button" id="navLore">MTG Lore</button>
   </div>
@@ -1102,7 +1113,6 @@
         <button type="button" data-ce="combos">Combos</button>
         <button type="button" data-ce="shang">My deck: Shang-Chi</button>
         <button type="button" data-ce="staples">Staples</button>
-        <button type="button" data-ce="rules">Banlist &amp; brackets</button>
         <button type="button" data-ce="gloss">Glossary &amp; sources</button>
       </div>
 
@@ -1237,20 +1247,6 @@
         <div id="ceStaples"></div>
       </div>
 
-      <div class="ce-panel" id="ce-rules">
-        <h3>Banlist and what it means for cEDH</h3>
-        <ul>
-          <li>The official Commander banlist is maintained by Wizards of the Coast and changes a few times a year. Check the <a href="https://magic.wizards.com/en/banned-restricted-list" target="_blank" rel="noopener">official page</a> before building.</li>
-          <li>September 2024 was a landmark: Mana Crypt, Jeweled Lotus, Dockside Extortionist, and Nadu, Winged Wisdom were banned, which removed some of the format&rsquo;s fastest mana and engines.</li>
-          <li>Bans tend to hit the most consistent turbo cards, so older metagame articles can name cards that are no longer legal. The staples and combos tabs flag any banned card live, but still double-check older decklists.</li>
-          <li>Tournament organizers may add their own rules, such as proxy policies or custom banlists. Read the event page.</li>
-        </ul>
-        <h3>Brackets</h3>
-        <p>Wizards&rsquo; Commander Brackets rank decks from 1 to 5. <strong>Bracket 5 is cEDH</strong>: decks built for maximum competitive power, where the Game Changers list and other restrictions of lower brackets no longer apply. If you are not sure whether a table wants cEDH, ask first and tell them which bracket your deck is.</p>
-        <h3>Low Sodium vs cEDH</h3>
-        <p>The Low Sodium format on the other tab is almost the opposite design: it bans many of the cards this guide calls staples. The Staples tab marks which ones.</p>
-      </div>
-
       <div class="ce-panel" id="ce-gloss">
         <h3>Glossary</h3>
         <dl class="ce-gloss">
@@ -1273,10 +1269,78 @@
           <li><a href="https://edhtop16.com" target="_blank" rel="noopener">EDH Top 16</a> &mdash; tournament results and top-finishing lists.</li>
           <li><a href="https://cedh-decklist-database.com/" target="_blank" rel="noopener">cEDH Decklist Database</a> &mdash; community-curated lists by commander.</li>
           <li><a href="https://commanderspellbook.com/" target="_blank" rel="noopener">Commander Spellbook</a> &mdash; searchable combo database.</li>
-          <li><a href="https://magic.wizards.com/en/banned-restricted-list" target="_blank" rel="noopener">Wizards banned &amp; restricted list</a> &mdash; the official Commander banlist.</li>
+          <li><a href="https://magic.wizards.com/en/banned-restricted-list" target="_blank" rel="noopener">Wizards banned &amp; restricted list</a> &mdash; the official Commander banlist. The banlist, brackets and Game Changers now have their own tab, <strong>Banlist &amp; Brackets</strong>.</li>
           <li><a href="https://topdeck.gg" target="_blank" rel="noopener">Topdeck.gg</a> &mdash; tournament hosting and results.</li>
         </ul>
         <p class="hint">Written 2026-10-17 from the sources above and general format knowledge. The metagame shifts constantly, so use this as a starting point and check the live sources for the latest.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="bracketsPage" class="page">
+    <div class="panel">
+      <h2>Banlist &amp; Brackets</h2>
+      <p class="hint">How Wizards&rsquo; Commander banlist, Brackets and Game Changers fit together. Updated for the <strong>December 14, 2026</strong> Commander update. Bracket rules are guidance to agree on with your table, not hard rules.</p>
+      <div class="ce-tabs" role="tablist" id="bbTabs">
+        <button type="button" class="active" data-bb="brackets">Brackets</button>
+        <button type="button" data-bb="gc">Game Changers</button>
+        <button type="button" data-bb="ban">Banlist</button>
+      </div>
+
+      <div class="ce-panel active" id="bb-brackets">
+        <h3>The five brackets</h3>
+        <p>A bracket describes the kind of game a deck is built for. Pick the one that matches your deck and say it before the game starts. Brackets 4 and 5 used to be separate (Optimized and cEDH); they were reshaped on December 14.</p>
+        <div class="bb-wrap">
+          <table class="bb-table">
+            <thead><tr><th>Bracket</th><th>Setup before losing</th><th>Game Changers</th><th>Extra turns</th><th>Two-card combos</th><th>Mass land denial</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1 Exhibition</strong></td><td>About 9 turns</td><td>None</td><td>No intent to take several</td><td>No</td><td>No</td></tr>
+              <tr><td><strong>2 Battlecruiser</strong><span class="was">was Core</span></td><td>About 8 turns</td><td>None</td><td>No intent to take several</td><td>No</td><td>No</td></tr>
+              <tr><td><strong>3 Clash</strong><span class="was">was Upgraded</span></td><td>About 7 turns</td><td>Up to three, and none can be Permanent Fast Mana</td><td>No intent to take several</td><td>No</td><td>No</td></tr>
+              <tr><td><strong>4 High-Power</strong><span class="was">was Optimized, now split from 5</span></td><td>About 5 turns</td><td>Up to six, at most three of them Permanent Fast Mana</td><td>Allowed</td><td>Allowed</td><td>No</td></tr>
+              <tr><td><strong>5 Unlimited</strong><span class="was">was cEDH, now merged with old 4</span></td><td>No limit</td><td>No limit</td><td>Allowed</td><td>Allowed</td><td>Allowed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>What changed on December 14</h3>
+        <ul>
+          <li><strong>New names:</strong> Exhibition, Battlecruiser, Clash, High-Power and Unlimited.</li>
+          <li><strong>Bracket 3 (Clash) is stricter.</strong> None of your three Game Changers can be Permanent Fast Mana, and the &ldquo;before turn six&rdquo; wording on two-card combos was removed, so any two-card combo now moves a deck up.</li>
+          <li><strong>Bracket 4 (High-Power) caps Game Changers at six,</strong> with at most three of them Permanent Fast Mana.</li>
+          <li><strong>Bracket 5 is now Unlimited,</strong> with no restrictions. It includes cEDH but is not limited to it. For the competitive side, see the cEDH Guide tab.</li>
+          <li><strong>Sol Ring is not a Game Changer.</strong> Every Commander deck may include one.</li>
+        </ul>
+        <h3>Low Sodium vs brackets</h3>
+        <p>Low Sodium is a separate house format, not a bracket: it bans specific kinds of effects, and Game Changers are banned in it, whichever rule catches the card. The LS tags on the Game Changers tab show what the built-in list bans today. Its rules are on the Deck Analyzer tab.</p>
+      </div>
+
+      <div class="ce-panel" id="bb-gc">
+        <h3>Game Changers (59 cards)</h3>
+        <p>Cards that bend a game around them. They are limited or banned depending on the bracket (see the Brackets tab). Cards added on December 14 carry a <span class="bb-new">NEW</span> tag. Click a card to open it on Scryfall; &ldquo;LS&rdquo; marks a card that Low Sodium bans.</p>
+        <input type="search" id="bbSearch" class="bb-search" placeholder="Filter by card name" aria-label="Filter Game Changers by card name">
+        <div id="bbGc"></div>
+        <h3>Removed on December 14</h3>
+        <p id="bbRemoved"></p>
+      </div>
+
+      <div class="ce-panel" id="bb-ban">
+        <h3>The official banlist</h3>
+        <ul>
+          <li>The Commander banlist is kept by Wizards of the Coast and the Commander Format Panel. Check the <a href="https://magic.wizards.com/en/banned-restricted-list" target="_blank" rel="noopener">official list</a> before building.</li>
+          <li><strong>December 14, 2026:</strong> Griselbrand and Sylvan Primordial were unbanned, and nothing was newly banned. Both became Game Changers the same day. Wizards called Griselbrand its riskiest unban so far.</li>
+          <li>Unbanned cards now go straight onto the Game Changers list, which is how they stay out of the lower brackets.</li>
+          <li>Discussed but unchanged: Iona, Shield of Emeria and Sundering Titan stay banned; Jeweled Lotus stays banned and will not be discussed again until the October 4, 2027 update; Rhystic Study stays legal; Dack Fayden, Helping Hand stays legal while the panel watches its effect in cEDH.</li>
+          <li>September 2024 was a landmark for cEDH: Mana Crypt, Jeweled Lotus, Dockside Extortionist and Nadu, Winged Wisdom were banned. Older metagame articles can name cards that are no longer legal, so double-check old decklists. The Staples and Combos tabs in the cEDH Guide flag banned cards live.</li>
+          <li>Tournament organizers may add their own rules, such as proxy policies or custom banlists. Read the event page.</li>
+        </ul>
+        <h3>Next Commander updates</h3>
+        <p>March 8, June 21, October 4 and December 13, 2027.</p>
+        <h3>Sources</h3>
+        <ul class="ce-src">
+          <li><a href="https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026" target="_blank" rel="noopener">Commander Banned and Restricted Announcement, December 14, 2026</a></li>
+          <li><a href="https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026" target="_blank" rel="noopener">Commander Brackets update, December 14, 2026</a></li>
+        </ul>
+        <p class="hint">Written 2026-12-15 from the two Wizards articles above. Check them for anything newer.</p>
       </div>
     </div>
   </div>
@@ -3584,6 +3648,7 @@
       analyzer: { nav: $("#navAnalyzer"), page: $("#analyzerPage") },
       mana: { nav: $("#navMana"), page: $("#manaPage") },
       cedh: { nav: $("#navCedh"), page: $("#cedhPage") },
+      brackets: { nav: $("#navBrackets"), page: $("#bracketsPage") },
       random: { nav: $("#navRandom"), page: $("#randomPage") },
       lore: { nav: $("#navLore"), page: $("#lorePage") }
     };
@@ -3599,8 +3664,52 @@
     pages.print.nav.addEventListener("click", () => showPage("print"));
     pages.game.nav.addEventListener("click", () => showPage("game"));
     pages.cedh.nav.addEventListener("click", () => showPage("cedh"));
+    pages.brackets.nav.addEventListener("click", () => showPage("brackets"));
     pages.random.nav.addEventListener("click", () => showPage("random"));
     pages.lore.nav.addEventListener("click", () => showPage("lore"));
+  })();
+
+  /* ---------------------------------------------------------------------
+   * Banlist & Brackets tab
+   * ------------------------------------------------------------------- */
+  (function wireBrackets() {
+    try {
+      // Wizards' Game Changers list as of the December 14, 2026 update (59 cards).
+      const GC = [
+        ["Disruption", ["Aura Shards", "Braids, Cabal Minion", "Cyclonic Rift", "Drannith Magistrate", "Farewell", "Fierce Guardianship", "Force of Will", "Glacial Chasm", "Grand Arbiter Augustin IV", "Humility", "Narset, Parter of Veils", "Notion Thief", "Opposition Agent", "Orcish Bowmasters", "Teferi's Protection", "Tergrid, God of Fright", "The Tabernacle at Pendrell Vale"]],
+        ["Tutors", ["Crop Rotation", "Demonic Consultation", "Demonic Tutor", "Enlightened Tutor", "Entomb", "Gamble", "Gifts Ungiven", "Imperial Seal", "Intuition", "Mystical Tutor", "Natural Order", "Survival of the Fittest", "Tainted Pact", "Vampiric Tutor", "Worldly Tutor"]],
+        ["Resource Advantage", ["Bolas's Citadel", "Field of the Dead", "Griselbrand", "Jeska's Will", "Mana Drain", "Necropotence", "Rhystic Study", "Seedborn Muse", "Smothering Tithe", "Sylvan Primordial", "The One Ring"]],
+        ["Permanent Fast Mana", ["Ancient Tomb", "Chrome Mox", "Gaea's Cradle", "Gemstone Caverns", "Grim Monolith", "Lion's Eye Diamond", "Mana Vault", "Mishra's Workshop", "Mox Amber", "Mox Diamond", "Mox Opal", "Serra's Sanctum"]],
+        ["Combo Pieces", ["Ad Nauseam", "Displacer Kitten", "Thassa's Oracle", "Underworld Breach"]]
+      ];
+      const NEW = new Set(["Griselbrand", "Sylvan Primordial", "Entomb", "Demonic Consultation", "Tainted Pact", "Displacer Kitten", "Mana Drain", "Mox Opal", "Mox Amber", "Gemstone Caverns"]);
+      const REMOVED = ["Biorhythm", "Coalition Victory", "Consecrated Sphinx", "Panoptic Mirror"];
+      const link = n => `https://scryfall.com/search?q=${encodeURIComponent('!"' + n + '"')}`;
+      const pill = n => {
+        let ls = false;
+        try { ls = !!lowSodiumLookup(n, "deck"); } catch (e) { /* lookup unavailable */ }
+        return `<a class="ce-pill" href="${link(n)}" target="_blank" rel="noopener">${esc(n)}${NEW.has(n) ? '<span class="bb-new">NEW</span>' : ""}${ls ? '<span class="bb-ls" title="Banned in Low Sodium">LS</span>' : ""}</a>`;
+      };
+      function render(filter) {
+        const f = (filter || "").trim().toLowerCase();
+        $("#bbGc").innerHTML = GC.map(([cat, names]) => {
+          const shown = names.filter(n => !f || n.toLowerCase().includes(f));
+          if (!shown.length) return "";
+          return `<div class="bb-cat"><h4>${esc(cat)} <span class="hint">(${names.length})</span></h4><div class="ce-pills">${shown.map(pill).join("")}</div></div>`;
+        }).join("") || `<p class="hint">No Game Changer matches that name.</p>`;
+      }
+      $("#bbRemoved").innerHTML = REMOVED.map(n => `<a class="ce-pill" href="${link(n)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" ");
+      render("");
+      $("#bbSearch").addEventListener("input", ev => render(ev.target.value));
+      $("#bbTabs").addEventListener("click", ev => {
+        const b = ev.target.closest("[data-bb]");
+        if (!b) return;
+        document.querySelectorAll("#bbTabs button").forEach(x => x.classList.toggle("active", x === b));
+        document.querySelectorAll("#bracketsPage .ce-panel").forEach(p => p.classList.toggle("active", p.id === "bb-" + b.dataset.bb));
+      });
+    } catch (err) {
+      console.error("Banlist & Brackets tab failed to initialise", err);
+    }
   })();
 
   /* ---------------------------------------------------------------------
