@@ -39,7 +39,7 @@ A full-screen Commander table for phones, tablets and desktops, modeled on apps 
 - The dice, coin and mana pool also open from the setup screen without starting a game.
 
 
-The cEDH guide has a **Sync card data** button that re-checks every card in the guide against Scryfall, refreshes the art, and reports any legality changes such as a new ban. On the Meta & tier list tab, **Update from cedhstats.org** rebuilds the top ten commanders: copy the table from cedhstats.org/commanders, paste it in and press Update (the site does not allow other websites to read its data directly, so a paste is required). The result is remembered in this browser. The built-in numbers were last read 2026-11-23.
+The cEDH guide has a **Sync card data** button that re-checks every card in the guide against Scryfall, refreshes the art, and reports any legality changes such as a new ban.
 
 ### Mana Guide
 Dual lands by cycle (original duals, shock, fast, slow, check, pain, temples, surveil, verge, bounce, filter, gain, Guildgates) with card images from Scryfall, filterable by color pair and cycle, plus rules of thumb for land counts, sources per color, pip counting, kinds of fixing and the triomes. Modeled on the [Mana Gathering](https://managathering.com/) dual lands guide.
@@ -63,7 +63,7 @@ Paste a commander and a decklist to get:
 - A generated markdown deck primer
 
 ### cEDH Guide
-A guide to competitive Commander, split into sub-tabs: a primer, a metagame tier list (top commanders with entries and points-per-game from cedhstats.org, a dated snapshot), deck archetypes, common combos, staple cards with art, and a glossary with sources. Card art and Commander legality are fetched live from Scryfall, so a banned card is flagged automatically; Low Sodium bans are marked on the staples.
+A guide to competitive Commander, split into sub-tabs: a primer, deck archetypes, common combos, staple cards with art, and a glossary with sources. Card art and Commander legality are fetched live from Scryfall, so a banned card is flagged automatically; Low Sodium bans are marked on the staples.
 
 ### Random Commander
 Rolls a random card that is legal as a commander right now (via Scryfall's random endpoint). Filter by color identity (exact, within, or at least), maximum price, partner commanders, and legendary creatures only. Each result shows the card, type, mana cost, colors and price, optional Oracle text, and an EDHREC link, with one-click hand-off to the Deck Analyzer and a history of recent rolls. Inspired by randomcommander.com.
@@ -78,7 +78,7 @@ Design your own card: name, mana cost (with symbols, including hybrid, {X}, {T} 
 The story of Magic, two ways. **By set:** 109 premier sets in release order, grouped into story eras (The Early Years through the Metronome finale, ending with Reality Fracture), each with date, plane, a short spoiler-light summary and featured characters; search by set, plane or character, filter by era or plane, and flip the sort. Set icons load live from Scryfall. **Story order:** an in-universe timeline from before recorded history to the Age of Omenpaths, with Dominaria's AR dates and the sets that tell each stretch (click a set to jump to it). A third section lists Universes Beyond crossovers and the sources used. Dates come from Wikipedia's set list and the community MTG Wiki timeline; some placements are marked approximate.
 
 ## Look and feel
-- **Mana symbols** (self-drawn SVG, so they work offline) appear wherever colors do: the header, Game Tools mana pool and seat menus, Deck Analyzer color identity and mana-source rows, Random Commander filters and results (including mana costs), and the cEDH tier list.
+- **Mana symbols** (self-drawn SVG, so they work offline) appear wherever colors do: the header, Game Tools mana pool and seat menus, Deck Analyzer color identity and mana-source rows, Random Commander filters and results (including mana costs).
 - **Fantasy theme:** the whole app uses a parchment-and-gold fantasy look (a night-castle variant when your device is in dark mode). Fonts (Cinzel, Crimson Text) load from Google Fonts and fall back to system serif fonts offline. Printing is unaffected.
 
 ## Notes

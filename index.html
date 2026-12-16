@@ -673,31 +673,11 @@
   .ce-tabs button.active { background: var(--accent); color: var(--on-accent, #fff); border-color: var(--accent); }
   .ce-panel { display: none; }
   .ce-panel.active { display: block; }
-  .ce-asof { font-size: 0.8rem; color: var(--text-dim); margin: 0 0 10px; }
   .ce-grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin: 10px 0; }
   .ce-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--panel); }
   .ce-box h4 { margin: 0 0 4px; font-size: 0.98rem; }
   .ce-box p { margin: 0 0 6px; font-size: 0.88rem; }
   .ce-box p:last-child { margin-bottom: 0; }
-  .ce-tier { margin: 18px 0 0; }
-  .ce-tier-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
-  .ce-tier-head .lab {
-    font-weight: 800; font-size: 0.95rem; padding: 2px 12px; border-radius: 8px; color: var(--on-accent, #fff);
-  }
-  .ce-tier.t1 .lab { background: var(--good); }
-  .ce-tier.t2 .lab { background: var(--accent); }
-  .ce-tier.t3 .lab { background: var(--warn); }
-  .ce-cmds { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-  .ce-cmd { border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; gap: 10px; background: var(--panel); }
-  .ce-cmd .arts { display: flex; flex: 0 0 auto; }
-  .ce-cmd .arts .ls-art { width: 54px; }
-  .ce-cmd .arts .ls-art + .ls-art { margin-left: -14px; }
-  .ce-cmd .info { min-width: 0; flex: 1 1 auto; }
-  .ce-cmd .nm { font-weight: 600; font-size: 0.86rem; line-height: 1.25; }
-  .ce-cmd .st { font-size: 0.76rem; color: var(--text-dim); margin: 2px 0 4px; }
-  .ce-bar { position: relative; height: 6px; border-radius: 3px; background: var(--border); }
-  .ce-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--accent); }
-  .ce-bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); opacity: 0.6; }
   .ce-combo { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 10px 0; background: var(--panel); }
   .ce-combo h4 { margin: 0 0 6px; font-size: 0.98rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
   .ce-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
@@ -768,7 +748,6 @@
   .ce-gloss dt { font-weight: 700; margin-top: 10px; }
   .ce-gloss dd { margin: 2px 0 0; font-size: 0.9rem; }
   .ce-src li { margin: 6px 0; font-size: 0.9rem; }
-  .ce-cmd .ls-art, .ce-staple .ls-art { display: block; }
   .ce-status { font-size: 0.8rem; color: var(--text-dim); margin: 6px 0; }
 
   /* ---------------------------------------------------------------------
@@ -821,7 +800,6 @@
   .pip-row > .mana { width: 24px; height: 24px; }
   .rc-colors button .mana { width: 30px; height: 30px; }
   .rc-meta .mana { width: 1.5em; height: 1.5em; }
-  .ce-cmd .mana-row .mana { width: 18px; height: 18px; }
   .hdr-mana { margin-left: 8px; font-size: 0.7em; vertical-align: middle; }
   .hdr-mana .mana { width: 1em; height: 1em; }
   .top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
@@ -912,8 +890,7 @@
   html[data-theme="fantasy"] .rc-card { border-color: var(--gold); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); }
   html[data-theme="fantasy"] .ce-box,
   html[data-theme="fantasy"] .ce-combo,
-  html[data-theme="fantasy"] .ce-cmd,
-  html[data-theme="fantasy"] .ls-tile,
+    html[data-theme="fantasy"] .ls-tile,
   html[data-theme="fantasy"] .ls-cat { border-radius: 6px; }
   html[data-theme="fantasy"] .die-btn { border-color: var(--border); }
   html[data-theme="fantasy"] .die-btn.active { border-color: var(--gold); box-shadow: 0 0 8px color-mix(in srgb, var(--gold) 60%, transparent); }
@@ -944,10 +921,6 @@
   .cc-template { margin: 6px 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
   .cc-inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .cc-inline input[type=text] { flex: 1 1 220px; }
-  .ce-update { margin: 10px 0 14px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
-  .ce-update summary { cursor: pointer; font-weight: 600; }
-  .ce-update ol { margin: 8px 0; padding-left: 20px; }
-  .ce-update textarea { margin: 6px 0 8px; }
   .ce-sync { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
   .ce-sync button { min-height: 0; padding: 8px 14px; }
   .ce-sync .hint { margin: 0; flex: 1 1 260px; }
@@ -1101,14 +1074,14 @@
   <div id="cedhPage" class="page">
     <div class="panel">
       <h2>cEDH guide</h2>
-      <p class="hint">Competitive EDH (cEDH) is Commander played to win: optimized 100-card singleton decks, four-player pods, and games that routinely end in a few turns. This guide covers the metagame, combos, staples, and the vocabulary. Metagame numbers are a dated snapshot; card legality is checked live against Scryfall.</p>
+      <p class="hint">Competitive EDH (cEDH) is Commander played to win: optimized 100-card singleton decks, four-player pods, and games that routinely end in a few turns. This guide covers combos, staples, and the vocabulary. Card legality is checked live against Scryfall.</p>
       <div class="ce-sync">
         <button type="button" class="secondary" id="ceSyncBtn">Sync card data</button>
-        <span class="hint" id="ceSyncInfo" role="status" aria-live="polite">Re-checks every card in this guide against Scryfall for new bans and legality changes, and refreshes the art. The tier numbers are updated separately, on the Meta &amp; tier list tab.</span>
+        <span class="hint" id="ceSyncInfo" role="status" aria-live="polite">Re-checks every card in this guide against Scryfall for new bans and legality changes, and refreshes the art.</span>
       </div>
+      <div class="ce-status" id="ceStatus"></div>
       <div class="ce-tabs" role="tablist" id="ceTabs">
         <button type="button" class="active" data-ce="start">Start here</button>
-        <button type="button" data-ce="meta">Meta &amp; tier list</button>
         <button type="button" data-ce="arch">Archetypes</button>
         <button type="button" data-ce="combos">Combos</button>
         <button type="button" data-ce="shang">My deck: Shang-Chi</button>
@@ -1138,25 +1111,6 @@
           <li>Agree beforehand on rules for tournaments or casual play: proxies, turn timers, and draw rules. Sanctioned events differ from kitchen-table pods.</li>
           <li>Start from a known list from the <a href="https://cedh-decklist-database.com/" target="_blank" rel="noopener">cEDH Decklist Database</a> rather than building from scratch.</li>
         </ul>
-      </div>
-
-      <div class="ce-panel" id="ce-meta">
-        <h3>Metagame snapshot</h3>
-        <p class="ce-asof" id="ceMetaAsOf"></p>
-        <details class="ce-update" id="ceUpdate">
-          <summary>Update from cedhstats.org</summary>
-          <ol class="hint">
-            <li>Open <a href="https://cedhstats.org/commanders" target="_blank" rel="noopener">cedhstats.org/commanders</a>.</li>
-            <li>Select the commanders table, from the "#" heading down to the last row, and copy it.</li>
-            <li>Paste it here and press Update. The ten most-played commanders replace the list below.</li>
-          </ol>
-          <textarea id="ceUpdateText" rows="5" spellcheck="false" style="min-height:0" placeholder="Paste the copied table here" aria-label="Pasted commanders table"></textarea>
-          <div class="ce-sync"><button type="button" id="ceUpdateBtn">Update tier list</button><span class="hint" id="ceUpdateInfo" role="status" aria-live="polite">cedhstats.org doesn't let other websites read it directly, so the table has to be pasted in.</span></div>
-        </details>
-        <p>Entries show how often a commander is played; <strong>PPG</strong> (points per game) shows how well it does: 5 points for a win, 1 for a draw, 0 for a loss, divided by games. A neutral deck sits near the baseline marked on each bar. Tiers below are drawn from PPG relative to that baseline.</p>
-        <div id="ceTiers"></div>
-        <div class="ce-note ls-note">Read these numbers carefully. PPG is not adjusted for player skill, pod makeup, or sample size, so a commander with fewer entries can look better or worse than it really is. Popular commanders attract many different pilots, which pulls PPG toward the baseline. Use tiers as a guide to what you will face, not a verdict on which deck to buy.</div>
-        <div class="ce-status" id="ceStatus"></div>
       </div>
 
       <div class="ce-panel" id="ce-arch">
@@ -1258,14 +1212,13 @@
           <dt>Stack</dt><dd>The zone where spells and abilities wait to resolve. Interaction happens here.</dd>
           <dt>Pod</dt><dd>The four players at a table.</dd>
           <dt>Partner</dt><dd>A keyword that lets you have two commanders. Many top cEDH commanders are partners, which gives access to more colors.</dd>
-          <dt>PPG</dt><dd>Points per game, a tournament-based measure of how well a commander performs; see the meta tab.</dd>
-          <dt>Stax</dt><dd>A strategy that taxes or locks opponents&rsquo; resources.</dd>
+                    <dt>Stax</dt><dd>A strategy that taxes or locks opponents&rsquo; resources.</dd>
           <dt>Storm</dt><dd>A mechanic and strategy that rewards casting many spells in a turn.</dd>
           <dt>Turbo</dt><dd>Aggressively fast combo decks that try to win before opponents can set up.</dd>
         </dl>
         <h3>Sources and where to go next</h3>
         <ul class="ce-src">
-          <li><a href="https://cedhstats.org" target="_blank" rel="noopener">cEDH Stats</a> &mdash; tournament data from Topdeck.gg; source of the PPG numbers in the meta tab.</li>
+          <li><a href="https://cedhstats.org" target="_blank" rel="noopener">cEDH Stats</a> &mdash; tournament data from Topdeck.gg.</li>
           <li><a href="https://edhtop16.com" target="_blank" rel="noopener">EDH Top 16</a> &mdash; tournament results and top-finishing lists.</li>
           <li><a href="https://cedh-decklist-database.com/" target="_blank" rel="noopener">cEDH Decklist Database</a> &mdash; community-curated lists by commander.</li>
           <li><a href="https://commanderspellbook.com/" target="_blank" rel="noopener">Commander Spellbook</a> &mdash; searchable combo database.</li>
@@ -4700,33 +4653,6 @@
    * ------------------------------------------------------------------- */
   (function wireCedh() {
     try {
-      // Snapshot from cedhstats.org (Topdeck.gg tournament data), read 2026-10-17.
-      const META = {
-        asOf: "2026-11-23", baseline: 1.193, source: "https://cedhstats.org",
-        rows: [
-          { names: ["Kraum, Ludevic's Opus", "Tymna the Weaver"], label: "Kraum / Tymna", entries: 3152, ppg: 1.37 },
-          { names: ["Kinnan, Bonder Prodigy"], label: "Kinnan, Bonder Prodigy", entries: 3064, ppg: 1.33 },
-          { names: ["Rograkh, Son of Rohgahh", "Thrasios, Triton Hero"], label: "Rograkh / Thrasios", entries: 2221, ppg: 1.34 },
-          { names: ["Rograkh, Son of Rohgahh", "Silas Renn, Seeker Adept"], label: "Rograkh / Silas Renn", entries: 1921, ppg: 1.23 },
-          { names: ["Sisay, Weatherlight Captain"], label: "Sisay, Weatherlight Captain", entries: 1805, ppg: 1.36 },
-          { names: ["Thrasios, Triton Hero", "Tymna the Weaver"], label: "Thrasios / Tymna", entries: 1282, ppg: 1.29 },
-          { names: ["Vivi Ornitier"], label: "Vivi Ornitier", entries: 926, ppg: 1.14 },
-          { names: ["Ral, Monsoon Mage // Ral, Leyline Prodigy"], label: "Ral, Monsoon Mage", entries: 855, ppg: 1.24 },
-          { names: ["Dargo, the Shipwrecker", "Tymna the Weaver"], label: "Dargo / Tymna", entries: 852, ppg: 1.17 },
-          { names: ["Magda, Brazen Outlaw"], label: "Magda, Brazen Outlaw", entries: 828, ppg: 1.38 }
-        ]
-      };
-      // A table pasted by the Update button is remembered in this browser and used while it is newer than the built-in snapshot.
-      try {
-        const saved = JSON.parse(localStorage.getItem("mtgCedhMeta") || "null");
-        if (saved && Array.isArray(saved.rows) && saved.rows.length && saved.asOf >= META.asOf) { META.rows = saved.rows; META.asOf = saved.asOf; META.baseline = saved.baseline || META.baseline; }
-      } catch (e) { /* storage unavailable */ }
-      const TIER_RULES = [
-        { id: "t1", label: "Tier 1", min: 1.33, blurb: "Clearly above baseline in the sample." },
-        { id: "t2", label: "Tier 2", min: 1.25, blurb: "Above baseline; solid and well represented." },
-        { id: "t3", label: "Tier 3", min: 0, blurb: "Near or below baseline in the sample." }
-      ];
-
       const COMBOS = [
         { title: "Empty-library win", cards: ["Thassa's Oracle", "Demonic Consultation"], need: "Name a card that is not in your library with Consultation (it exiles the whole library), then cast Oracle.", how: "Oracle's trigger sees an empty library and you win. The classic two-card win." },
         { title: "Empty-library win (Pact)", cards: ["Thassa's Oracle", "Tainted Pact"], need: "Works only if your library contains no repeated card names (so no stacks of basic lands).", how: "Tainted Pact exiles cards until a duplicate shows up; with none it exiles everything, then Oracle wins." },
@@ -4751,7 +4677,6 @@
 
       const all = () => {
         const s = new Set();
-        META.rows.forEach(r => r.names.forEach(n => s.add(n)));
         COMBOS.forEach(c => c.cards.forEach(n => s.add(n)));
         STAPLES.forEach(g => g.cards.forEach(c => s.add(c[0])));
         SHANG.forEach(c => { c.cards.forEach(n => s.add(n)); c.alt.forEach(n => s.add(n)); });
@@ -4772,28 +4697,6 @@
         const c = lookup(n);
         const url = c ? cardImageUrl(c, "small") : null;
         return `<span class="ls-art${url ? " loaded" : ""}"><span class="ls-ph">${esc(n)}</span>${url ? `<img alt="" src="${esc(url)}">` : ""}</span>`;
-      }
-
-      function identOf(r) {
-        const set = new Set(); let any = false;
-        r.names.forEach(n => { const c = lookup(n); if (c && Array.isArray(c.color_identity)) { any = true; c.color_identity.forEach(x => set.add(x)); } });
-        if (!any) return "";
-        return `<div class="mana-row">${identityIcons(["W", "U", "B", "R", "G"].filter(x => set.has(x)))}</div>`;
-      }
-
-      function renderTiers() {
-        $("#ceMetaAsOf").innerHTML = `Source: <a href="${META.source}" target="_blank" rel="noopener">cedhstats.org</a> (Topdeck.gg tournament data), read ${META.asOf}. Baseline PPG ${META.baseline}. Top ten commanders by entries.`;
-        const top = Math.max(...META.rows.map(r => r.ppg), 1.5);
-        const rows = META.rows.slice().sort((a, b) => b.ppg - a.ppg);
-        $("#ceTiers").innerHTML = TIER_RULES.map((t, ti) => {
-          const next = TIER_RULES[ti - 1];
-          const list = rows.filter(r => r.ppg >= t.min && (!next || r.ppg < next.min));
-          if (!list.length) return "";
-          return `<div class="ce-tier ${t.id}"><div class="ce-tier-head"><span class="lab">${t.label}</span><span class="hint">${esc(t.blurb)}</span></div>
-            <div class="ce-cmds">${list.map(r => `<div class="ce-cmd"><span class="arts">${r.names.map(artHtml).join("")}</span>
-              <span class="info"><div class="nm">${esc(r.label)}</div><div class="st">${fmt(r.entries)} entries &middot; PPG ${r.ppg.toFixed(2)}</div>${identOf(r)}
-              <div class="ce-bar" title="PPG ${r.ppg.toFixed(2)} vs baseline ${META.baseline}"><i style="width:${(r.ppg / top * 100).toFixed(1)}%"></i><b style="left:${(META.baseline / top * 100).toFixed(1)}%"></b></div></span></div>`).join("")}</div></div>`;
-        }).join("");
       }
 
       function pill(n) {
@@ -4949,7 +4852,7 @@
         if (roles) roles.innerHTML = SC_ROLES.map(g => `<div class="sc-role"><h4>${esc(g.group)} <small>${esc(g.note)}</small></h4><div class="ce-staples">${g.cards.map(([n, r]) => `<a class="ce-staple" href="${scryUrl(n)}" target="_blank" rel="noopener">${artHtml(n)}<span>${esc(n)}</span><span class="role">${esc(r)}</span></a>`).join("")}</div></div>`).join("");
       }
 
-      function renderAll() { renderTiers(); renderCombos(); renderShang(); renderStaples(); }
+      function renderAll() { renderCombos(); renderShang(); renderStaples(); }
 
       let loading = false, loaded = false;
       async function load() {
@@ -5008,55 +4911,6 @@
         }
       }
       $("#ceSyncBtn").addEventListener("click", sync);
-
-      // Update from cedhstats.org: parse a pasted copy of its commanders table and rebuild the top ten by entries.
-      const NAME_HINTS = { "ishai / rograkh": ["Ishai, Ojutai Dragonspeaker", "Rograkh, Son of Rohgahh"] };
-      function parseCedhTable(text) {
-        const out = [];
-        text.split(/\r?\n/).forEach(line => {
-          const m = line.replace(/\t/g, "  ").match(/^\s*(\d+)\s+(.+?)\s{1,}([\d,]+)\s+[\d.]+\s*%\s+[\d.]+\s*%\s+(\d\.\d+)\b/);
-          if (m) out.push({ label: m[2].replace(/\s+/g, " ").trim(), entries: parseInt(m[3].replace(/,/g, ""), 10), ppg: parseFloat(m[4]) });
-        });
-        return out;
-      }
-      const keyOf = l => l.split(" // ")[0].trim().toLowerCase(); // the site spells double-faced commanders "Front // Back"; the guide shows the front name
-      async function resolveNames(label) {
-        const known = META.rows.find(r => keyOf(r.label) === keyOf(label));
-        if (known) return known.names;
-        const hint = NAME_HINTS[label.toLowerCase()];
-        if (hint) return hint;
-        const parts = label.includes(" // ") ? [label] : label.split(" / ").map(x => x.trim());
-        const names = [];
-        for (const part of parts) {
-          try {
-            const r = await fetch("https://api.scryfall.com/cards/named?fuzzy=" + encodeURIComponent(part));
-            const c = r.ok ? await r.json() : null;
-            names.push(c && c.name ? c.name : part);
-          } catch (e) { names.push(part); }
-        }
-        return names;
-      }
-      async function updateFromPaste() {
-        const info = $("#ceUpdateInfo"), btn = $("#ceUpdateBtn");
-        info.style.color = "";
-        const text = $("#ceUpdateText").value;
-        const parsed = parseCedhTable(text);
-        if (parsed.length < 3) { info.textContent = "I couldn't find the commanders table in what you pasted. Copy the whole table, including the rank numbers, and try again."; info.style.color = "var(--bad)"; return; }
-        btn.disabled = true; btn.textContent = "Updating...";
-        const top = parsed.sort((a, b) => b.entries - a.entries).slice(0, 10);
-        const rows = [];
-        for (const r of top) rows.push({ names: await resolveNames(r.label), label: r.label.split(" // ")[0].trim(), entries: r.entries, ppg: r.ppg });
-        const was = new Set(META.rows.map(r => r.label)), now = new Set(rows.map(r => r.label));
-        const added = rows.filter(r => !was.has(r.label)).map(r => r.label), dropped = [...was].filter(l => !now.has(l));
-        META.rows = rows; META.asOf = new Date().toLocaleDateString("en-CA");
-        const bl = text.match(/baseline[^\d]{0,30}(\d\.\d+)/i); if (bl) META.baseline = parseFloat(bl[1]);
-        try { localStorage.setItem("mtgCedhMeta", JSON.stringify({ asOf: META.asOf, baseline: META.baseline, rows })); } catch (e) {}
-        renderTiers();
-        info.textContent = `Updated to ${rows.length} commanders, read ${META.asOf}.` + (added.length ? ` New: ${added.join(", ")}.` : "") + (dropped.length ? ` Dropped out: ${dropped.join(", ")}.` : "") + (!added.length && !dropped.length ? " The same ten commanders, with new numbers." : "");
-        btn.disabled = false; btn.textContent = "Update tier list";
-        sync(); // fetch art and legality for any new commanders
-      }
-      $("#ceUpdateBtn").addEventListener("click", updateFromPaste);
 
       renderAll();
       $("#ceTabs").addEventListener("click", ev => {
